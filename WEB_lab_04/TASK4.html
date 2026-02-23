@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result Calculator</title>
+    <style>
+        body{
+            font-family: Arial;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            margin:0;
+        }
+
+        .result-box{
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.3);
+            text-align:center;
+            width:350px;
+        }
+
+        input{
+            width:100%;
+            padding:8px;
+            margin:8px 0;
+            border-radius:8px;
+            border:1px solid #ccc;
+        }
+
+        button{
+            padding:10px 20px;
+            border:none;
+            border-radius:20px;
+            background:#764ba2;
+            color:white;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#5a3f8c;
+        }
+
+        #output{
+            margin-top:15px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="result-box">
+    <h2>Student Result Calculator</h2>
+
+    <input type="number" id="sub1" placeholder="Enter Subject 1 Marks">
+    <input type="number" id="sub2" placeholder="Enter Subject 2 Marks">
+    <input type="number" id="sub3" placeholder="Enter Subject 3 Marks">
+
+    <button onclick="calculateResult()">Calculate Result</button>
+
+    <p id="output"></p>
+</div>
+
+<script>
+function calculateResult(){
+    let m1 = Number(document.getElementById("sub1").value);
+    let m2 = Number(document.getElementById("sub2").value);
+    let m3 = Number(document.getElementById("sub3").value);
+
+    if(m1 < 0 || m2 < 0 || m3 < 0){
+        document.getElementById("output").innerHTML = 
+        "Please enter valid marks!";
+        return;
+    }
+
+    let total = m1 + m2 + m3;
+    let percentage = (total / 300) * 100;
+
+    let grade;
+
+    if(percentage >= 90){
+        grade = "A+";
+    }
+    else if(percentage >= 75){
+        grade = "A";
+    }
+    else if(percentage >= 60){
+        grade = "B";
+    }
+    else if(percentage >= 50){
+        grade = "C";
+    }
+    else{
+        grade = "Fail";
+    }
+
+    document.getElementById("output").innerHTML =
+        "Total Marks: " + total +
+        "<br>Percentage: " + percentage.toFixed(2) + "%" +
+        "<br>Grade: " + grade;
+}
+</script>
+
+</body>
+</html>

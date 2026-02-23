@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ATM System</title>
+    <style>
+        body{
+            font-family: Arial;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            margin:0;
+        }
+
+        .atm-box{
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 10px 20px rgba(0,0,0,0.3);
+            text-align:center;
+            width:350px;
+        }
+
+        h2{
+            margin-bottom:20px;
+        }
+
+        input{
+            width:100%;
+            padding:8px;
+            margin-top:10px;
+            border-radius:8px;
+            border:1px solid #ccc;
+        }
+
+        button{
+            margin-top:15px;
+            padding:10px 20px;
+            border:none;
+            border-radius:20px;
+            background:#2a5298;
+            color:white;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#1e3c72;
+        }
+
+        #message{
+            margin-top:15px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="atm-box">
+    <h2>ATM Machine</h2>
+
+    <h3>Current Balance: RS<span id="balance">100000</span></h3>
+
+    <input type="number" id="withdraw" placeholder="Enter withdrawal amount">
+
+    <button onclick="withdrawMoney()">Withdraw</button>
+
+    <p id="message"></p>
+</div>
+
+<script>
+    let balance = 100000;
+
+    function withdrawMoney(){
+        let amount = Number(document.getElementById("withdraw").value);
+
+        if(amount <= 0){
+            document.getElementById("message").innerHTML = 
+            "Enter a valid amount!";
+            return;
+        }
+
+        if(amount > balance){
+            document.getElementById("message").innerHTML = 
+            "Insufficient Balance!";
+        } else {
+            balance -= amount;
+            document.getElementById("balance").innerHTML = balance;
+            document.getElementById("message").innerHTML = 
+            "Withdrawal Successful!";
+        }
+
+        document.getElementById("withdraw").value = "";
+    }
+</script>
+
+</body>
+</html>
